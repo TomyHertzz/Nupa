@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Nupa 💌</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Itim&family=Lato:wght@300;400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ░░ Música — se activa al abrir el sobre ░░ -->
+  <!-- 🎵 Coloca tu archivo de música como "musica.mp3" en esta carpeta -->
+  <audio id="musica" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Botón mute (visible tras abrir el sobre) -->
+  <button id="btn-mute" onclick="toggleMute()" title="Silenciar / Activar música">🔊</button>
+
+  <!-- ░░ Scallop clip-path definition (SVG, invisible) ░░ -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="scallop-clip" clipPathUnits="objectBoundingBox">
+        <path d="
+          M 0.04,0 Q 0.06,-0.015 0.08,0 Q 0.12,-0.015 0.16,0
+          Q 0.20,-0.015 0.24,0 Q 0.28,-0.015 0.32,0
+          Q 0.36,-0.015 0.40,0 Q 0.44,-0.015 0.48,0
+          Q 0.52,-0.015 0.56,0 Q 0.60,-0.015 0.64,0
+          Q 0.68,-0.015 0.72,0 Q 0.76,-0.015 0.80,0
+          Q 0.84,-0.015 0.88,0 Q 0.92,-0.015 0.96,0
+          L 1,0.03 L 1,0.97 L 0.96,1
+          Q 0.92,1.015 0.88,1 Q 0.84,1.015 0.80,1
+          Q 0.76,1.015 0.72,1 Q 0.68,1.015 0.64,1
+          Q 0.60,1.015 0.56,1 Q 0.52,1.015 0.48,1
+          Q 0.44,1.015 0.40,1 Q 0.36,1.015 0.32,1
+          Q 0.28,1.015 0.24,1 Q 0.20,1.015 0.16,1
+          Q 0.12,1.015 0.08,1 Q 0.06,1.015 0.04,1
+          L 0,0.97 L 0,0.03 Z
+        " />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- ░░ Ambient particles ░░ -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ═══════════════════════════════════════
+       SCENE 1 — ENVELOPE
+       ═══════════════════════════════════════ -->
+  <div id="scene">
+    <div class="scene-row">
+
+      <!-- ── Mascot ── -->
+      <div class="bear-wrap">
+        <div class="bubble">¡Ábrela!! 🌸</div>
+        <img class="bear-svg" src="nupipng.png" alt="perrito salchicha" />
+      </div>
+
+      <!-- ── Envelope ── -->
+      <div id="envelope-wrap" onclick="openEnvelope()">
+        <!-- Body -->
+        <div class="env-body"></div>
+        <!-- Flap -->
+        <div class="env-flap">
+          <div class="seal">💌</div>
+        </div>
+      </div>
+
+    </div><!-- /.scene-row -->
+
+    <p id="hint">Haz clic en el sobre para abrir</p>
+  </div><!-- /#scene -->
+
+
+  <!-- ═══════════════════════════════════════
+       SCENE 2 — PINK LETTER
+       ═══════════════════════════════════════ -->
+  <div id="letter-scene">
+    <div class="letter-card" id="carta" onclick="nextPage()">
+      <div class="card-inner">
+
+        <div class="card-header">
+          <div class="card-emoji">🌸</div>
+          <h1 class="letter-title">Para Nupa, con todo mi amor 💕</h1>
+        </div>
+
+        <div class="scallop-divider"></div>
+
+        <!-- ══ PÁGINA 1 ══ -->
+        <div class="pagina activa" id="pag-1">
+          <p> 🌷 Hola, mi amor Nupa 🌷</p>
+          <p>
+            Hoy quería encontrar la forma perfecta de decirte lo mucho
+            que significas para mí, quería un regalo caro, pero la situación no lo permite.
+            y aunque ninguna palabra alcanza para poder entregarte algo hermoso,
+            quería volver a mis raíces trabajando por algo que puedo hacerte con mi conocimiento.
+          </p>
+          <p>
+            No soy una persona perfecta y cada día me equivoco, un poco o un poco harto,
+            pero lo que si te puedo asegurar es que cada día te amo más
+            y que eres la persona más importante de mi vida.
+            No dejo de recordar nuestra primera salida como si fuese ayer,
+            y que si hubiese llegado un poco más tarde no te hubiese conocido.
+          </p>
+          <p>
+            Si bien estamos en un momento complicado para poder hacer cosas, vivir experiencias nuevas.
+            Es solo un momento de transición, y pronto podremos volver a hacer todo lo que nos gusta.
+            Tener las mil aventuras que soñamos junto con bebé Kirby
+          </p>
+        </div>
+
+        <!-- ══ PÁGINA 2 ══ -->
+        <div class="pagina" id="pag-2">
+          <p>
+            Gracias por tu risa esa que aparece de la nada, que dejas mostrar tus dientes
+            y hace saludar tu lenguita entremedio de ellos.
+            Gracias por tu paciencia infinita y por cada vez que me miras como si fuera suficiente, como si fuera lo
+            mejor de tu vida
+            Cuando estoy triste, me animas con tus ojitos, te me lanzas encima y me haces sentir que todo está y estará
+            bien.🐻
+          </p>
+          <p>
+            Gracias por quedarte, por crecer conmigo, por elegirme cada
+            mañana. Eres mi persona favorita en todo el mundo entero,
+            Me gustaría que tu y yo lograramos el sueño que tenemos de vivir tranquilos y llenos de amor,
+            Estoy dispuesto a todo para lograrlo, solo quiero tener mi vida a tu lado💗
+          </p>
+          <p>
+            Recuerdo una vez que me caí en las escaleras de la casa de la mimi, me dolió mucho, pero cuando te iba a
+            mandar un mensaje tu ya estabas esperando mi mensaje,
+            y fue así desde que empezamos a hablar, cuando hablaba en clases contigo me sentía como si hubiesemos estado
+            siempre juntos,
+            como si nos conociéramos de toda la vida.
+            Y en efecto siento que llevamos toda mi vida juntos y no quiero que esto acabe nunca.
+            No es por costumbre, no es por obligación, es porque estoy enamorado de lo que somos,
+            de las tardes viendo tele, de levantarnos juntos con el kiki, pelear con los perritos en la cama y en el
+            sillón.
+          </p>
+          <p>
+            Cada vez que te beso me siento como un adolscente enamorado nuevamente, mi corazon se acelera y me sudan las
+            manos y si te acercas mucho
+            olvido como pensar, que decir o que hacer, mi cabeza no funciona no razono y solo siento amor y ganas
+            incontrolables de besarte y que nos apachurremos.
+            Es como cuando al pantufla le dan besitos y se pone raro.
+            Como cuando le damos besos al Kirby y le da mucha risa, me siento como que la vida es perfecta.
+            Como las primeras veces que nos acariciamos me siento cuando me acaricias, cuando tocas mis brazos. Cuando
+            tocas mi pelito y ay Dios mio cuando me rascas la espaldita. Estoy seguro que así se siente el enupi cuando
+            le rascamos el cuellito o al pantu cuando le tocamos sus orejitas.
+
+          </p>
+        </div>
+
+        <!-- ══ PÁGINA 3 ══ -->
+        <div class="pagina" id="pag-3">
+          <p>
+            Yo estoy contigo y te amo, no solo por que eres hermosa, bonita, suavecita y hermosa.
+            Estoy contigo por que te preocupas de mi, a pesar de decirme a veces que no me amas, que soy tonto y huelo a
+            pupu,
+            No dudo nunca de tu amor hacia a mi, todos los días cuando me miras veo tu amor, en tus ojos y cuando me
+            tocas.
+            Yo sé que soy agotador y arrastro tantos problemas no resueltos, pero tu siempre estas ahí para mi, me
+            apoyas
+            en todo, toda decisión que tomo me apoyas y me das tu amor incondicional.
+            El día que elegí vivir mi vida contigo fue el mejor día de mi vida, y no me arrepiento de nada.
+            No me arrepiento de nada, de haberte conocido, de haberme enamorado de ti, de haber elegido vivir mi vida
+            contigo.🌸
+            Si tuviera que elegir mis top 2 momentos contigo, sería el día que te tome esas fotos con las chichotas al
+            aire al sol, y cuando nos dimos esas siestitas deliciosas en mi cama.
+            La segunda sería cuando fuimos por primera vez al massa pizza y que me sentí como descubriendo un mundo
+            nuevo.
+            No voy a mencionar el día que nos conocimos por que ese es de otro top.
+          </p>
+          <p>Feliz aniversario, Nupa. Que sean muchos, muchos más 🎀</p>
+          <div class="firma">Con todo mi amor, siempre 💕</div>
+        </div>
+
+        <!-- ── Dots & hint ── -->
+        <div class="page-indicator" id="dots"></div>
+        <p class="tap-hint" id="tap-hint">toca para continuar ›</p>
+
+      </div>
+    </div>
+  </div><!-- /#letter-scene -->
+
+
+  <!-- ═══════════════════════════════════════
+       SCENE 3 — ENDING
+       ═══════════════════════════════════════ -->
+  <div id="ending-scene">
+
+    <!-- Pantu image -->
+    <img class="ending-bear" src="pantu(1).png" alt="pantu" />
+
+    <div class="ending-deco">🌸 💕 🎀 💖 🌸</div>
+    <h2 class="ending-title">¡Feliz Aniversario, Nupa! 🎊</h2>
+    <p class="ending-sub">Te amo muchísimo 💝</p>
+    <div class="ending-deco">🌷 ✨ 💗 ✨ 🌷</div>
+
+    <button class="btn-restart" onclick="restartExperience()">
+      🔄 Volver al inicio
+    </button>
+
+  </div><!-- /#ending-scene -->
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,645 @@
+/* ═══════════════════════════════════════════════════════
+   FelizAniverNupa — styles.css
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lato', sans-serif;
+  overflow: clip;   /* prevents scrollbar but doesn't break clamp/vw */
+  position: relative;
+}
+
+/* ─────────────────────────────────────────────────────
+   ANIMATED PARTICLES (envelope scene background)
+───────────────────────────────────────────────────── */
+.particles {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(135, 206, 235, 0.18);
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%   { transform: translateY(110vh) scale(0.4); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────────────
+   SCENE 1 — ENVELOPE
+───────────────────────────────────────────────────── */
+#scene {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px;
+}
+
+.scene-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 760px;
+}
+
+/* ── Bear Mascot ── */
+.bear-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 5;
+  /* gentle bob */
+  animation: bearBob 2.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes bearBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Speech bubble */
+.bubble {
+  position: relative;
+  background: #fff;
+  border: 2.5px solid #f8a0b8;
+  border-radius: 18px;
+  padding: 9px 16px;
+  font-family: 'Itim', cursive;
+  font-size: 1.05rem;
+  color: #b5006e;
+  white-space: nowrap;
+  box-shadow: 2px 3px 10px rgba(180,0,100,0.18);
+  margin-bottom: 8px;
+}
+/* Tail of bubble pointing down-right */
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  right: 20px;
+  width: 0; height: 0;
+  border-left: 8px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 14px solid #f8a0b8;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: 22px;
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 11px solid #fff;
+  z-index: 1;
+}
+
+/* Bear SVG wrapper — now sized for a horizontal mascot image */
+.bear-svg {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(180,80,120,0.28));
+}
+
+/* ── Envelope wrap — fluid width ── */
+#envelope-wrap {
+  position: relative;
+  /* Fluid: 520px on desktop, shrinks on mobile, min 280px */
+  width: clamp(280px, 80vw, 520px);
+  height: clamp(193px, 55vw, 360px);
+  cursor: pointer;
+  flex-shrink: 1;
+  transition: transform 0.3s cubic-bezier(.25,.8,.25,1);
+  perspective: 1100px;
+  filter: drop-shadow(0 30px 70px rgba(135,206,235,0.28));
+}
+#envelope-wrap:hover  { transform: scale(1.04) translateY(-5px); }
+
+/* ── Envelope body ── */
+.env-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px 8px 14px 14px;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,0.26) 0%, transparent 42%),
+    linear-gradient(180deg, #b8dff0 0%, #87CEEB 38%, #6db9d4 68%, #5aaac6 100%);
+  box-shadow:
+    inset 0 5px 14px rgba(255,255,255,0.6),
+    inset 0 -8px 22px rgba(0,80,120,0.24),
+    inset 8px 0 18px rgba(0,0,0,0.08),
+    inset -8px 0 18px rgba(0,0,0,0.08),
+    0 24px 70px rgba(0,60,100,0.55),
+    0 8px 24px rgba(0,0,0,0.6);
+}
+
+/* Paper grain texture using SVG noise filter on env-body */
+.env-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Repeating crease X pattern */
+  background:
+    linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,0.16) 49.5%, rgba(255,255,255,0.16) 50.5%, transparent 50.5%),
+    linear-gradient(225deg, transparent 49.5%, rgba(255,255,255,0.16) 49.5%, rgba(255,255,255,0.16) 50.5%, transparent 50.5%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Grain texture overlay via generated noise */
+.env-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* SVG turbulence noise for paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.09'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  opacity: 1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+
+/* ── Envelope flap ── */
+.env-flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  /* ~52% of envelope height gives the right triangle depth */
+  height: 52%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  z-index: 10;
+  transition: transform 0.75s cubic-bezier(.4,0,.2,1);
+}
+.env-flap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  /* 50% = half of envelope container width — scales correctly */
+  border-left:  50% solid transparent;
+  border-right: 50% solid transparent;
+  border-top:   calc(50% * 1.37) solid #9dd6ee;
+  filter: drop-shadow(0 8px 10px rgba(0,60,100,0.22));
+}
+/* Flap grain */
+.env-flap::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.09'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 50% 95%);
+}
+
+/* ── Seal ── */
+.seal {
+  position: absolute;
+  top: 84px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  z-index: 20;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+  transition: opacity 0.3s;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Hint text ── */
+#hint {
+  margin-top: 28px;
+  color: rgba(135,206,235,0.55);
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  animation: pulse 2.4s ease-in-out infinite;
+  transition: opacity 0.5s;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+/* ── Opening states ── */
+#envelope-wrap.opening .env-flap  { transform: rotateX(-180deg); }
+#envelope-wrap.opening .seal       { opacity: 0; }
+#envelope-wrap.opening .bear-wrap  { pointer-events: none; }
+
+#envelope-wrap.departing {
+  animation: envelopeFall 0.75s 0.55s cubic-bezier(.55,0,1,.45) forwards;
+}
+@keyframes envelopeFall {
+  0%   { transform: translateY(0)     scale(1.04); opacity: 1; }
+  40%  { transform: translateY(12px)  scale(0.98); opacity: 0.7; }
+  100% { transform: translateY(130px) scale(0.88); opacity: 0; }
+}
+
+#hint.hide { opacity: 0; pointer-events: none; }
+
+/* ─────────────────────────────────────────────────────
+   SCENE 2 — PINK LETTER
+───────────────────────────────────────────────────── */
+#letter-scene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 40% 30%, #ffe4ec 0%, #ffc8d8 40%, #ffb6c1 100%);
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* ── Letter card ── */
+.letter-card {
+  position: relative;
+  width: min(600px, 93vw);
+  max-height: 88vh;
+  z-index: 1;
+  background: linear-gradient(160deg, #fff0f5 0%, #ffe4ec 55%, #ffd6e4 100%);
+  border-radius: 20px;
+  outline: none;
+  box-shadow:
+    0 0 0 3px #f8a0b8,
+    0 0 0 6px rgba(248,160,184,0.35),
+    0 16px 60px rgba(180,60,100,0.22),
+    inset 0 2px 0 rgba(255,255,255,0.9);
+  overflow: hidden;
+  clip-path: url(#scallop-clip);
+  opacity: 0;
+  transform: scale(0.9) translateY(30px);
+  animation: cardPop 0.8s 0.15s cubic-bezier(.22,1,.36,1) forwards;
+  cursor: pointer;
+}
+@keyframes cardPop {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Bear/heart pattern on card */
+.letter-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M20 22 C20 17 27 17 27 22 C27 17 34 17 34 22 C34 28 27 34 27 34 C27 34 20 28 20 22Z' fill='%23f8a0b8' opacity='0.45'/%3E%3Cpath d='M55 8 C55 5.5 58.5 5.5 58.5 8 C58.5 5.5 62 5.5 62 8 C62 11 58.5 14 58.5 14 C58.5 14 55 11 55 8Z' fill='%23f8a0b8' opacity='0.35'/%3E%3Ccircle cx='57' cy='52' r='10' fill='%23dba8a8' opacity='0.28'/%3E%3Ccircle cx='49' cy='44' r='5' fill='%23dba8a8' opacity='0.28'/%3E%3Ccircle cx='65' cy='44' r='5' fill='%23dba8a8' opacity='0.28'/%3E%3Ccircle cx='49' cy='44' r='3' fill='%23f0c0c0' opacity='0.28'/%3E%3Ccircle cx='65' cy='44' r='3' fill='%23f0c0c0' opacity='0.28'/%3E%3Ccircle cx='54' cy='51' r='1.5' fill='%23b07070' opacity='0.4'/%3E%3Ccircle cx='60' cy='51' r='1.5' fill='%23b07070' opacity='0.4'/%3E%3Ccircle cx='57' cy='54' r='2' fill='%23c08080' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Inner content wrapper ── */
+.card-inner {
+  position: relative;
+  z-index: 1;
+  padding: 44px 48px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+.card-emoji {
+  font-size: 38px;
+  display: inline-block;
+  animation: heartBeat 1.5s 1s ease-in-out infinite;
+}
+@keyframes heartBeat {
+  0%,100% { transform: scale(1); }
+  14%      { transform: scale(1.18); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.1); }
+  56%      { transform: scale(1); }
+}
+
+.letter-title {
+  font-family: 'Itim', cursive;
+  font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+  color: #b5006e;
+  text-align: center;
+  margin: 10px 0 6px;
+  letter-spacing: 0.5px;
+}
+
+/* Scallop divider */
+.scallop-divider {
+  width: 100%;
+  height: 18px;
+  margin: 8px 0 18px;
+  background-image: radial-gradient(circle at 50% 0%, #f8a0b8 70%, transparent 71%);
+  background-size: 18px 18px;
+  background-repeat: repeat-x;
+  opacity: 0.7;
+}
+
+/* ── Pages ── */
+.pagina {
+  display: none;
+  opacity: 0;
+  min-height: 160px;
+}
+.pagina.activa {
+  display: block;
+  animation: pageIn 0.45s cubic-bezier(.22,1,.36,1) forwards;
+}
+.pagina.saliendo {
+  display: block;
+  animation: pageOut 0.3s cubic-bezier(.55,0,1,.45) forwards;
+}
+@keyframes pageIn  {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pageOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-50px); }
+}
+
+.pagina p {
+  font-family: 'Itim', cursive;
+  font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+  line-height: 1.95;
+  color: #8B008B;
+  margin-bottom: 1.15em;
+}
+
+.firma {
+  font-family: 'Itim', cursive;
+  font-size: 1.12rem;
+  color: #b5006e;
+  text-align: right;
+  margin-top: 14px;
+}
+
+/* ── Page dots ── */
+.page-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.page-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(180,0,110,0.2);
+  transition: background 0.3s, transform 0.3s;
+}
+.page-dot.activo {
+  background: #e0569a;
+  transform: scale(1.4);
+}
+
+/* Tap hint */
+.tap-hint {
+  font-family: 'Itim', cursive;
+  font-size: 12px;
+  color: rgba(139,0,139,0.45);
+  text-align: center;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  animation: pulse 2.4s ease-in-out infinite;
+  transition: opacity 0.5s;
+}
+.tap-hint.oculto { opacity: 0; }
+
+/* ─────────────────────────────────────────────────────
+   SCENE 3 — ENDING SCREEN
+───────────────────────────────────────────────────── */
+#ending-scene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  /* Deep romantic pink */
+  background: radial-gradient(ellipse at 50% 40%, #ffd6e7 0%, #ffb6c1 50%, #ff91a4 100%);
+  padding: 20px;
+  overflow: hidden;
+  animation: sceneFadeIn 0.9s ease forwards;
+}
+@keyframes sceneFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Decorative confetti dots */
+#ending-scene::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #fff 1.5px, transparent 2px),
+    radial-gradient(circle, #f8a0b8 1.5px, transparent 2px),
+    radial-gradient(circle, #fff 2px, transparent 2.5px);
+  background-size: 60px 60px, 90px 90px, 120px 120px;
+  background-position: 10px 10px, 35px 35px, 70px 70px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.ending-bear {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(180,0,100,0.25));
+  animation: endingBearPop 0.7s 0.2s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes endingBearPop {
+  from { transform: scale(0) rotate(-15deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+}
+
+.ending-title {
+  font-family: 'Itim', cursive;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  color: #8B008B;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(180,0,100,0.18);
+  animation: slideUp 0.7s 0.4s cubic-bezier(.22,1,.36,1) both;
+}
+.ending-sub {
+  font-family: 'Itim', cursive;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: #b5006e;
+  text-align: center;
+  animation: slideUp 0.7s 0.55s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Row of decorative emojis */
+.ending-deco {
+  font-size: 2rem;
+  letter-spacing: 6px;
+  animation: slideUp 0.7s 0.65s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* "Volver" button */
+.btn-restart {
+  font-family: 'Itim', cursive;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #e0569a, #b5006e);
+  border: none;
+  border-radius: 50px;
+  padding: 12px 34px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(180,0,100,0.35);
+  animation: slideUp 0.7s 0.8s cubic-bezier(.22,1,.36,1) both;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-restart:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(180,0,100,0.45);
+}
+
+/* ─────────────────────────────────────────────────────
+   FLOATING HEARTS
+───────────────────────────────────────────────────── */
+.float-heart {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0;
+  animation: floatUp 4s ease-in forwards;
+  z-index: 200;
+}
+@keyframes floatUp {
+  0%   { opacity: 0;   transform: translateY(0)   scale(0.8) rotate(-10deg); }
+  15%  { opacity: 0.9; }
+  85%  { opacity: 0.5; }
+  100% { opacity: 0;   transform: translateY(-80vh) scale(1.2) rotate(10deg); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE  (≤ 540px)
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 540px) {
+
+  /* ── Envelope scene: stack vertically ── */
+  .scene-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Mascot goes above the envelope, smaller */
+  .bear-wrap {
+    order: -1;   /* bear first */
+    animation: bearBob 2.6s ease-in-out infinite;
+  }
+  .bear-svg {
+    width: 110px;
+  }
+  .bubble {
+    font-size: 0.9rem;
+    padding: 7px 12px;
+  }
+
+  /* Flap triangles: use fixed px that match the clamp minimum */
+  .env-flap {
+    height: 130px;
+  }
+  .env-flap::before {
+    border-left:  140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top:   118px solid #9dd6ee;
+  }
+  .env-flap::after {
+    clip-path: polygon(0 0, 100% 0, 50% 90%);
+  }
+  .seal {
+    top: 56px;
+    font-size: 22px;
+  }
+
+  /* ── Letter card ── */
+  .card-inner {
+    padding: 28px 22px 24px;
+  }
+  .letter-title {
+    font-size: 1.15rem;
+  }
+  .card-emoji {
+    font-size: 28px;
+  }
+  .pagina p {
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+
+  /* ── Ending scene ── */
+  .ending-title {
+    font-size: 1.4rem;
+  }
+  .ending-bear {
+    width: 120px;
+  }
+  .ending-deco {
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────
+   MUTE BUTTON
+───────────────────────────────────────────────────── */
+#btn-mute {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 300;
+  display: none;          /* hidden until music starts */
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(180,0,100,0.25);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#btn-mute:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 22px rgba(180,0,100,0.38);
+}
+#btn-mute.visible {
+  display: flex;
+}
