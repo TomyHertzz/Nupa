@@ -67,8 +67,21 @@ function updateDots() {
   });
 }
 
-function nextPage() {
+function nextPage(e) {
   if (transitioning) return;
+
+  // Evitar cambiar de página si el usuario está interactuando con el scrollbar
+  if (e) {
+    const pag = e.target.closest('.pagina');
+    if (pag && pag.scrollHeight > pag.clientHeight) {
+      const rect = pag.getBoundingClientRect();
+      // Si el clic ocurre en el borde derecho (área del scrollbar)
+      if (e.clientX > rect.right - 20) {
+        return;
+      }
+    }
+  }
+
   const pages = PAGES();
 
   // Last page → show ending

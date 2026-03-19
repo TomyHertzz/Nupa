@@ -366,7 +366,27 @@ body {
   display: none;
   opacity: 0;
   min-height: 160px;
+  max-height: calc(88vh - 280px); /* Evitar que se desborde la tarjeta en desktop */
+  overflow-y: auto;
+  padding-right: 8px; /* Espacio para el scrollbar */
 }
+
+/* Custom Scrollbar para las paginas */
+.pagina::-webkit-scrollbar {
+  width: 6px;
+}
+.pagina::-webkit-scrollbar-track {
+  background: rgba(248, 160, 184, 0.15);
+  border-radius: 4px;
+}
+.pagina::-webkit-scrollbar-thumb {
+  background: rgba(248, 160, 184, 0.7);
+  border-radius: 4px;
+}
+.pagina::-webkit-scrollbar-thumb:hover {
+  background: rgba(248, 160, 184, 0.9);
+}
+
 .pagina.activa {
   display: block;
   animation: pageIn 0.45s cubic-bezier(.22,1,.36,1) forwards;
@@ -595,6 +615,10 @@ body {
   }
   .card-emoji {
     font-size: 28px;
+  }
+  .pagina {
+    max-height: calc(88vh - 210px); /* Ajuste para mobile */
+    padding-right: 4px;
   }
   .pagina p {
     font-size: 0.92rem;
